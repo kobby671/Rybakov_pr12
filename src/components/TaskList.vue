@@ -1,0 +1,2 @@
+<template><div v-if="items.length" class="grid"><TaskCard v-for="item in items" :key="item.id" :item="item" @select="$emit('select',$event)"/></div><div v-else class="empty">Ничего не найдено. Измените фильтр или поисковый запрос.</div></template>
+<script>import TaskCard from './TaskCard.vue'; export default {name:'TaskList',components:{TaskCard},props:{items:{type:Array,required:true}},emits:['select']}</script>

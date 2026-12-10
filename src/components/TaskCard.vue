@@ -1,0 +1,2 @@
+<template><article class="item"><div class="pill">{{ statusTitle }}</div><h3>{{ item.title }}</h3><p class="muted">Приоритет: {{ item.priority }}</p><button @click="$emit('select',item.id)">Изменить статус</button></article></template>
+<script>export default { name:'TaskCard',props:{item:{type:Object,required:true}},emits:['select'],computed:{statusTitle(){return ({new:'Новая',doing:'В работе',done:'Готово'})[this.item.status]||'Без статуса'}} }</script>

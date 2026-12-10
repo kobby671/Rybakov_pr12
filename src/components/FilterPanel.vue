@@ -1,0 +1,2 @@
+<template><section class="toolbar"><input :value="query" placeholder="Поиск задачи..." @input="$emit('update:query',$event.target.value)"><select :value="filter" @change="$emit('update:filter',$event.target.value)"><option v-for="f in filters" :key="f.id" :value="f.id">{{ f.title }}</option></select></section></template>
+<script>export default { name:'FilterPanel', props:{query:{type:String,required:true},filter:{type:String,required:true},filters:{type:Array,required:true}}, emits:['update:query','update:filter'] }</script>
